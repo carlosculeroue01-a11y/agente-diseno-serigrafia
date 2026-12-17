@@ -10,6 +10,9 @@ Este repositorio integra skills de terceros con skills originales. Cada skill de
 | `serigrafia-tecnica` | Original de este repositorio |
 | `sublimacion-textil` | Original de este repositorio |
 | `dtf-impresion` | Original de este repositorio |
+| `preguntar-contexto-antes-de-codigo` | Original de este repositorio (ahorro de tokens) |
+| `ahorro-tokens` | Original de este repositorio (ahorro de tokens) |
+| `compresion-mensajes` | Original de este repositorio (ahorro de tokens) |
 
 ## Skills de terceros
 
@@ -39,5 +42,6 @@ Los cinco skills de FerroxLabs declaran `license: Apache-2.0` en su propio archi
 ## Cambios hechos al integrar
 
 - Se agregó al final de cada skill de terceros una sección «Origen y licencia» con su procedencia.
+- En 7 skills de terceros que mencionaban archivos acompañantes no incluidos en este paquete (`algorithmic-art`, `stickers`, `print-materials`, `canvas-design`, `graphic-designer`, `operator-screen-printing`, `prepress-technician`) se agregó al inicio una «Nota de integración de este paquete» que indica la alternativa para trabajar sin esos archivos.
 - Dos skills se renombraron para que el nombre coincida con su carpeta: `operator-of-screen-printing-machines-e1316` → `operator-screen-printing` y `print` → `print-materials` (solo cambió el campo `name`).
 - El resto del contenido de terceros no se modificó.

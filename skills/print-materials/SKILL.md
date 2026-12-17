@@ -10,6 +10,8 @@ metadata:
   internal: true
 ---
 
+> **Nota de integración de este paquete:** esta skill viene de un sistema de sitios web y menciona archivos que no vienen en este paquete (`.site-config`, `docs/brand.md`, `${CLAUDE_PLUGIN_ROOT}/docs/...`, `${CLAUDE_PLUGIN_ROOT}/skills/start/SKILL.md`, `${CLAUDE_PLUGIN_ROOT}/skills/qr/SKILL.md`). No te detengas por eso: pide los datos del negocio directamente en el chat (nombre, giro, teléfono, horarios) y produce el material impreso con esa información.
+
 Generate print-ready marketing materials that match the site's visual identity. Produces print-ready HTML files (business cards, flyers, door hangers, social media cards) that the owner saves as PDF or PNG from their browser. Called when the owner asks about print materials, marketing collateral, or physical handouts — not invoked directly.
 
 ## Architecture decisions

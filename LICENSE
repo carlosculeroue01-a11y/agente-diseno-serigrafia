@@ -24,6 +24,7 @@ SOFTWARE.
 
 Nota: esta licencia MIT cubre la integración de este repositorio y sus skills
 originales (agente-diseno-serigrafia, serigrafia-tecnica, sublimacion-textil,
-dtf-impresion). Los skills de terceros incluidos en skills/ conservan sus
+dtf-impresion, preguntar-contexto-antes-de-codigo, ahorro-tokens,
+compresion-mensajes), la oficina portable y la integración. Los skills de terceros incluidos en skills/ conservan sus
 licencias de origen (MIT, Apache-2.0, ISC y AGPL-3.0 según el caso); ver
 CREDITS.md y la carpeta licenses/.

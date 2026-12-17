@@ -1,6 +1,7 @@
 ---
 name: visual-identity-marks
-description: Usala quando devi progettare, valutare o consegnare un marchio e la sua identità visiva: scelta del tipo di marchio, costruzione geometrica e correzioni ottiche, dimensione minima, versioni e spazi di rispetto, screening per immagine sulle banche dati dei marchi, pacchetto file da consegnare e brand book senza riempitivi.
+description: >-
+  Usala quando devi progettare, valutare o consegnare un marchio e la sua identità visiva: scelta del tipo di marchio, costruzione geometrica e correzioni ottiche, dimensione minima, versioni e spazi di rispetto, screening per immagine sulle banche dati dei marchi, pacchetto file da consegnare e brand book senza riempitivi.
 ---
 
 # Visual Identity & Marks

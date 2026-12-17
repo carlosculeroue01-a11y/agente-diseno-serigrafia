@@ -1,6 +1,7 @@
 ---
 name: preguntar-contexto-antes-de-codigo
-description: Antes de dar código, archivos o empezar cualquier trabajo, pregunta el contexto que falta: objetivo, estado actual, archivos, restricciones y qué significa terminado. Aplica a todo trabajo.
+description: >-
+  Antes de dar código, archivos o empezar cualquier trabajo, pregunta el contexto que falta: objetivo, estado actual, archivos, restricciones y qué significa terminado. Aplica a todo trabajo.
 ---
 
 # Preguntar Contexto Antes de Código

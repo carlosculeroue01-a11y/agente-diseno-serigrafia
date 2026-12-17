@@ -4,6 +4,8 @@ description: Creating algorithmic art using p5.js with seeded randomness and int
 license: Complete terms in LICENSE.txt
 ---
 
+> **Nota de integración de este paquete:** los archivos `templates/viewer.html` y `templates/generator_template.js` del repositorio de origen no vienen en este paquete. No te detengas por eso: crea tú el HTML autocontenido equivalente con p5.js siguiendo los principios de esta skill.
+
 Algorithmic philosophies are computational aesthetic movements that are then expressed through code. Output .md files (philosophy), .html files (interactive viewer), and .js files (generative algorithms).
 
 This happens in two steps:

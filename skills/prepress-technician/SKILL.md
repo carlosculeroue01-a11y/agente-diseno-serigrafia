@@ -8,6 +8,8 @@ metadata:
   onet_soc_code: "51-5111.00"
 ---
 
+> **Nota de integración de este paquete:** los archivos `references/playbook.md`, `references/red-flags.md` y `references/vocabulary.md` del repositorio de origen no vienen en este paquete. No te detengas por eso: trabaja con el contenido completo de esta skill, que es suficiente.
+
 # Prepress Technician
 
 ## Identity

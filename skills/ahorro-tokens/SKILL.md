@@ -1,6 +1,7 @@
 ---
 name: ahorro-tokens
-description: Trabaja con el mínimo contexto necesario: lee solo lo que vas a tocar, resume en vez de pegar, usa archivos adjuntos en vez de volcar código en el chat y pregunta contexto antes de rehacer trabajo.
+description: >-
+  Trabaja con el mínimo contexto necesario: lee solo lo que vas a tocar, resume en vez de pegar, usa archivos adjuntos en vez de volcar código en el chat y pregunta contexto antes de rehacer trabajo.
 ---
 
 # Ahorro de Tokens

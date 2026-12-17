@@ -101,6 +101,7 @@ Ejemplo desde terminal:
 
 ```bash
 git clone https://github.com/carlosculeroue01-a11y/agente-diseno-serigrafia.git
+mkdir -p ~/.claude/skills
 cp -r agente-diseno-serigrafia/skills/* ~/.claude/skills/
 ```
 

@@ -4,6 +4,8 @@ description: Create beautiful visual art in .png and .pdf documents using design
 license: Complete terms in LICENSE.txt
 ---
 
+> **Nota de integración de este paquete:** la carpeta `./canvas-fonts` del repositorio de origen no viene en este paquete. No te detengas por eso: usa las fuentes disponibles en tu entorno, variando la tipografía como pide esta skill.
+
 These are instructions for creating design philosophies - aesthetic movements that are then EXPRESSED VISUALLY. Output only .md files, .pdf files, and .png files.
 
 Complete this in two steps:

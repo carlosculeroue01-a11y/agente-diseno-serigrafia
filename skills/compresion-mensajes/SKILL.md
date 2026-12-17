@@ -1,6 +1,7 @@
 ---
 name: compresion-mensajes
-description: Comprime respuestas, salidas de herramientas e historial para ahorrar tokens sin perder calidad: nunca comprime el mensaje de la persona usuaria, preserva negaciones, números, rutas e identificadores.
+description: >-
+  Comprime respuestas, salidas de herramientas e historial para ahorrar tokens sin perder calidad: nunca comprime el mensaje de la persona usuaria, preserva negaciones, números, rutas e identificadores.
 ---
 
 # Compresión de Mensajes

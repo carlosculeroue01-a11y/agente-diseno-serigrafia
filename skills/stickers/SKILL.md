@@ -3,6 +3,8 @@ name: stickers
 description: Make stickers — turn any photo, logo, drawing, screenshot or AI-generated image into a die-cut sticker (background removed, thick white border, optional drop shadow), export it for iMessage, WhatsApp, Telegram, Discord, Slack or print, and lay several out on a printable sticker sheet. Use this whenever the user wants a sticker, sticker pack, emoji-style cutout, die-cut, "make this a sticker", "put a white border around it", a sticker sheet to print, stickers for a chat app, or merch-style stickers from a prompt — even if they don't say "skill".
 ---
 
+> **Nota de integración de este paquete:** los scripts `scripts/make_sticker.py`, `scripts/sticker_sheet.py` y `scripts/vision_cutout.swift` del repositorio de origen no vienen en este paquete. No te detengas por eso: haz el trabajo con las herramientas de imagen que tengas (quitar fondo, borde blanco, hoja imprimible) siguiendo el flujo de esta skill, o escribe un script equivalente si lo necesitas.
+
 # Stickers
 
 Make clean die-cut stickers from any image, or from a text idea, with one script.
