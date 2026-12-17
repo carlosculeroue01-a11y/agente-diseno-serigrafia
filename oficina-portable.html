@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Oficina de Diseño y Serigrafía</title>
+<style>
+:root{--bg:#f6f1e7;--card:#fffdf8;--ink:#23201b;--muted:#6f675a;--line:#e4dac6;
+--c:#0097b8;--m:#d6336c;--y:#e8a200;--k:#2b2b2b;--ok:#2e7d4f;--radius:16px}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.45}
+.wrap{max-width:980px;margin:0 auto;padding:16px 14px 48px}
+header{background:var(--k);color:#fff;border-radius:20px;padding:26px 22px;position:relative;overflow:hidden}
+header::after{content:"";position:absolute;left:0;right:0;bottom:0;height:8px;
+background:linear-gradient(90deg,var(--c) 0 25%,var(--m) 25% 50%,var(--y) 50% 75%,#fff 75% 100%)}
+header h1{margin:0 0 6px;font-size:clamp(24px,5vw,36px);letter-spacing:.2px}
+header p{margin:0;color:#e8e2d4;max-width:640px}
+h2{font-size:21px;margin:30px 0 4px}
+.sub{color:var(--muted);margin:0 0 14px;font-size:14.5px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px}
+.puesto{border-top:6px solid var(--c)}
+.puesto h3{margin:0 0 6px;font-size:17px}
+.puesto p{margin:0 0 12px;color:var(--muted);font-size:14px}
+.chips{display:flex;flex-wrap:wrap;gap:7px}
+.chip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 11px;font-size:13px;cursor:pointer}
+.chip:hover{border-color:var(--ink)}
+form.card{display:grid;gap:10px}
+label{font-size:13px;font-weight:600;color:var(--muted);display:grid;gap:4px}
+input,select,textarea{font:inherit;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;width:100%}
+textarea{resize:vertical;min-height:44px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:560px){.row{grid-template-columns:1fr}}
+button.primary{background:var(--k);color:#fff;border:0;border-radius:10px;padding:12px 16px;font:inherit;font-weight:700;cursor:pointer}
+button.ghost{background:#fff;border:1px solid var(--line);border-radius:10px;padding:9px 13px;font:inherit;cursor:pointer}
+.item{display:flex;gap:10px;align-items:flex-start;justify-content:space-between;background:var(--card);
+border:1px solid var(--line);border-radius:var(--radius);padding:13px 15px;margin-bottom:10px}
+.item b{display:block}
+.item .meta{color:var(--muted);font-size:13.5px;white-space:pre-wrap}
+.item .actions{display:flex;gap:6px;flex-shrink:0;flex-wrap:wrap;justify-content:flex-end}
+.item select{width:auto;padding:7px 9px}
+.small{font-size:12.5px;padding:7px 10px}
+.empty{color:var(--muted);border:1.5px dashed var(--line);border-radius:var(--radius);padding:18px;text-align:center;background:transparent}
+.tag{display:inline-block;font-size:11.5px;font-weight:700;letter-spacing:.4px;text-transform:uppercase;
+border-radius:6px;padding:2px 7px;background:#f0e8d8;color:var(--muted);margin-bottom:4px}
+.estado-pendiente{background:#fdf0d5;color:#8a5d00}.estado-proceso{background:#d9eef5;color:#00586e}
+.estado-terminado{background:#dcf0e3;color:var(--ok)}
+.skill{padding:10px 0;border-bottom:1px solid var(--line)}
+.skill:last-child{border-bottom:0}
+.skill code{font-weight:700;font-size:14px}
+.skill span{color:var(--muted);font-size:14px}
+.grupo h3{margin:0 0 4px;font-size:16px}
+.nota{background:#fdf6e0;border:1px solid #eed9a0;border-radius:var(--radius);padding:14px 16px;font-size:14.5px}
+footer{color:var(--muted);font-size:13px;margin-top:36px;text-align:center}
+#aviso{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(80px);background:var(--k);
+color:#fff;padding:11px 18px;border-radius:999px;font-size:14px;transition:transform .25s;z-index:9;max-width:92vw;text-align:center}
+#aviso.ver{transform:translateX(-50%) translateY(0)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<h1>Oficina de Diseño y Serigrafía</h1>
+<p>Tu taller en una sola página: puestos por técnica, registro de tus máquinas y control de encargos. Funciona sin internet y guarda todo en este navegador.</p>
+</header>
+
+<h2>Puestos del taller</h2>
+<p class="sub">Toca un encargo rápido y se llena solo en el formulario de encargos.</p>
+<div class="grid" id="puestos"></div>
+
+<h2>Mis máquinas</h2>
+<p class="sub">Registra cada máquina con su <b>modelo exacto</b>. Con los modelos registrados, tu agente de IA ajusta temperaturas, tiempos, presión y demás parámetros a <b>tus</b> máquinas, no a valores genéricos.</p>
+<form class="card" id="form-maquina">
+<div class="row">
+<label>Tipo de máquina
+<select id="m-tipo" required>
+<option value="">Elige el tipo…</option>
+<option>Pulpo de serigrafía</option>
+<option>Plancha de sublimado / transfer</option>
+<option>Impresora de sublimación</option>
+<option>Impresora DTF</option>
+<option>Horno / curadora DTF</option>
+<option>Plotter de corte (vinil)</option>
+<option>Plancha de tazas</option>
+<option>Plancha de gorras</option>
+<option>Insoladora / quemadora de pantallas</option>
+<option>Otra máquina</option>
+</select></label>
+<label>Modelo exacto
+<input id="m-modelo" required placeholder="Ej. Epson EcoTank L1250, Cricut Maker 3…"></label>
+</div>
+<label>Notas (medidas, tintas, ajustes que te funcionan…)
+<textarea id="m-notas" placeholder="Ej. plancha 38×38 cm; a 190 °C me da el color exacto"></textarea></label>
+<button class="primary" type="submit" id="m-boton">Agregar máquina</button>
+</form>
+<div id="lista-maquinas" style="margin-top:14px"></div>
+
+<h2>Encargos</h2>
+<p class="sub">Anota los trabajos por puesto y mueve su estado: pendiente, en proceso o terminado.</p>
+<form class="card" id="form-encargo">
+<div class="row">
+<label>Puesto
+<select id="e-puesto" required></select></label>
+<label>Encargo
+<input id="e-titulo" required placeholder="Ej. 50 playeras negras, logo a 2 colores"></label>
+</div>
+<label>Detalle (cliente, cantidad, fecha, medidas…)
+<textarea id="e-detalle" placeholder="Ej. entregar el viernes; tallas CH/M/G"></textarea></label>
+<button class="primary" type="submit">Agregar encargo</button>
+</form>
+<div id="lista-encargos" style="margin-top:14px"></div>
+
+<div class="nota" style="margin-top:18px">
+<b>¿Vas a pedirle ayuda a tu agente de IA?</b> Copia el resumen de tus máquinas y encargos y pégaselo en el chat:
+con los modelos exactos te dará parámetros ajustados a tu taller.
+<div style="margin-top:10px"><button class="ghost" id="copiar-resumen" type="button">Copiar resumen para mi agente</button></div>
+</div>
+
+<h2>Skills incluidos en el paquete</h2>
+<p class="sub">23 skills de agente: el maestro que coordina, los de cada técnica y los de ahorro de tokens. Se instalan copiando las carpetas de <code>skills/</code> a tu agente (ver el README del repositorio).</p>
+<div class="grid" id="skills"></div>
+
+<footer>Oficina portable de Diseño y Serigrafía · Un solo archivo, sin internet · Tus máquinas y encargos se guardan solo en este navegador.</footer>
+</div>
+<div id="aviso" role="status"></div>
+
+<script>
+"use strict";
+var PUESTOS=[
+ {id:"serigrafia",nombre:"Serigrafía",color:"#0097b8",
+  hace:"Tirajes medianos y largos, colores planos exactos y costo bajo por pieza: separación de colores, semitonos, mallas, tintas, quemado, registro y curado.",
+  rapidos:["Playera a 2 colores","Separación de colores","Positivos y quemado de pantalla","Cotizar tiraje"]},
+ {id:"sublimado",nombre:"Sublimado",color:"#d6336c",
+  hace:"Poliéster claro, tazas y productos con recubrimiento, foto a todo color y piezas únicas: plantillas, arte en espejo, temperaturas y tiempos.",
+  rapidos:["Taza con foto","Playera de poliéster","Gorra sublimada","Lámina o producto rígido"]},
+ {id:"dtf",nombre:"DTF",color:"#e8a200",
+  hace:"Algodón oscuro, tirajes cortos y todo color con blanco: PNG transparente, gang sheets, polvo adhesivo, curado y aplicación en plancha.",
+  rapidos:["Gang sheet DTF","Playera oscura a todo color","Logo de pecho","Personalizados por nombre"]},
+ {id:"diseno",nombre:"Diseño y vectorización",color:"#7b4bb7",
+  hace:"Logos e identidad, diseño de playeras y merch, mockups sobre la prenda real y redibujo vectorial de logos borrosos.",
+  rapidos:["Logo nuevo","Vectorizar logo borroso","Mockup de playera","Diseño de merch"]},
+ {id:"preprensa",nombre:"Preprensa",color:"#2e7d4f",
+  hace:"Archivos listos para imprimir sin sorpresas: revisión de archivos del cliente, CMYK, sangrado, resolución, perfiles de color y packaging.",
+  rapidos:["Revisar archivo del cliente","Especificaciones de imprenta","Etiqueta o packaging","Tarjetas y volantes"]},
+ {id:"vinil",nombre:"Vinil / Cricut",color:"#c2502e",
+  hace:"Nombres, números, logos simples, calcomanías y stickers: archivos de corte por capas, HTV/iron-on y stickers troquelados.",
+  rapidos:["Nombres y números en HTV","Calcomanías de vinil","Stickers troquelados","Plantilla / stencil"]}
+];
+var SKILLS=[
+ ["Agente maestro",[
+  ["agente-diseno-serigrafia","El puesto completo: rol, qué técnica para qué trabajo, flujo y estándar de calidad. Empieza por aquí."]]],
+ ["Serigrafía",[
+  ["serigrafia-tecnica","Separación de colores, semitonos, mallas, tintas, quemado, registro y curado. Original, en español."],
+  ["operator-screen-printing","Rol de operador de máquinas de serigrafía: preparación y entregables de producción."]]],
+ ["Sublimado",[
+  ["sublimacion-textil","Poliéster y productos rígidos: temperaturas, tiempos, espejo, perfil ICC y ghosting. Original, en español."]]],
+ ["DTF",[
+  ["dtf-impresion","PNG transparente, gang sheets, polvo adhesivo, curado y aplicación. Original, en español."]]],
+ ["Vinil / Cricut y stickers",[
+  ["cricut-design","Archivos para corte: stickers imprimibles, vinil, HTV/iron-on, plantillas y capas."],
+  ["stickers","Stickers troquelados desde foto o logo: quitar fondo, borde blanco y hoja imprimible."]]],
+ ["Diseño y vectorización",[
+  ["graphic-designer","Criterio de diseñador gráfico: identidad, tipografía, color y crítica de diseño."],
+  ["logo-design-brief","Brief de logo: dirección de símbolo, estilo, color, usos, tamaños y variantes."],
+  ["visual-identity-marks","Construcción de marcas e identidad visual: geometría, tamaño mínimo y versiones. En italiano."],
+  ["canvas-design","Arte visual estático (póster, pieza gráfica) en PNG/PDF."],
+  ["algorithmic-art","Arte generativo con p5.js para fondos, patrones y piezas únicas."]]],
+ ["Preprensa e imprenta",[
+  ["prepress-technician","Preflight de archivos, perfiles ICC y causas de variación de color."],
+  ["print-design-spec","Especificaciones de imprenta: medidas, sangrado, CMYK, resolución y marcas."],
+  ["print-packaging-production","Producción para papel y packaging: cuatricromía, spot, sobreimpresión y dielines. En italiano."],
+  ["alterlab-vcd-packaging","Diseño de packaging: jerarquía, textos legales, Pantone y método de producción."],
+  ["print-materials","Materiales impresos (tarjetas, volantes) desde la identidad de marca."]]],
+ ["Producto y merch",[
+  ["t-shirt-designer","Diseño de playeras por método, mockups, plataformas print on demand y archivos."],
+  ["merch-designer","Diseño de mercancía: principios por producto, plataforma, mockups y precios."],
+  ["print-on-demand-creator","Negocio print on demand completo, sin inventario."]]],
+ ["Ahorro de tokens",[
+  ["preguntar-contexto-antes-de-codigo","Pregunta el contexto que falta antes de trabajar, para no rehacer nada."],
+  ["ahorro-tokens","Mínimo contexto necesario: leer solo lo que se toca y resumir en vez de pegar."],
+  ["compresion-mensajes","Respuestas comprimidas sin perder negaciones, números ni identificadores."]]]
+];
+var K_M="oficina-diseno.maquinas.v1",K_E="oficina-diseno.encargos.v1";
+function leer(k){try{return JSON.parse(localStorage.getItem(k))||[]}catch(e){return[]}}
+function guardar(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){
+ return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function aviso(t){var a=document.getElementById("aviso");a.textContent=t;a.classList.add("ver");
+ clearTimeout(aviso._t);aviso._t=setTimeout(function(){a.classList.remove("ver")},2600)}
+function nombrePuesto(id){for(var i=0;i<PUESTOS.length;i++)if(PUESTOS[i].id===id)return PUESTOS[i].nombre;return id}
+
+/* Puestos */
+document.getElementById("puestos").innerHTML=PUESTOS.map(function(p){
+ return '<section class="card puesto" style="border-top-color:'+p.color+'"><h3>'+esc(p.nombre)+'</h3><p>'+esc(p.hace)+'</p><div class="chips">'+
+  p.rapidos.map(function(r){return '<button type="button" class="chip" data-puesto="'+p.id+'" data-titulo="'+esc(r)+'">'+esc(r)+'</button>'}).join("")+
+  '</div></section>'}).join("");
+document.getElementById("e-puesto").innerHTML=PUESTOS.map(function(p){
+ return '<option value="'+p.id+'">'+esc(p.nombre)+'</option>'}).join("");
+document.querySelectorAll(".chip").forEach(function(ch){
+ ch.addEventListener("click",function(){
+  document.getElementById("e-puesto").value=ch.dataset.puesto;
+  document.getElementById("e-titulo").value=ch.dataset.titulo;
+  document.getElementById("form-encargo").scrollIntoView({behavior:"smooth",block:"center"});
+  document.getElementById("e-titulo").focus();
+ });});
+
+/* Skills */
+document.getElementById("skills").innerHTML=SKILLS.map(function(g){
+ return '<section class="card grupo"><h3>'+esc(g[0])+'</h3>'+g[1].map(function(s){
+  return '<div class="skill"><code>'+esc(s[0])+'</code><br><span>'+esc(s[1])+'</span></div>'}).join("")+'</section>'}).join("");
+
+/* Máquinas */
+var maquinas=leer(K_M),editando=-1;
+function pintarMaquinas(){
+ var c=document.getElementById("lista-maquinas");
+ if(!maquinas.length){c.innerHTML='<div class="empty">Todavía no registras máquinas. Agrega la primera con su modelo exacto.</div>';return}
+ c.innerHTML=maquinas.map(function(m,i){
+  return '<div class="item"><div><span class="tag">'+esc(m.tipo)+'</span><b>'+esc(m.modelo)+'</b>'+
+   (m.notas?'<div class="meta">'+esc(m.notas)+'</div>':'')+'</div>'+
+   '<div class="actions"><button type="button" class="ghost small" data-editar="'+i+'">Editar</button>'+
+   '<button type="button" class="ghost small" data-borrar="'+i+'">Borrar</button></div></div>'}).join("");
+ c.querySelectorAll("[data-borrar]").forEach(function(b){b.addEventListener("click",function(){
+  maquinas.splice(+b.dataset.borrar,1);guardar(K_M,maquinas);pintarMaquinas();aviso("Máquina borrada")})});
+ c.querySelectorAll("[data-editar]").forEach(function(b){b.addEventListener("click",function(){
+  var m=maquinas[+b.dataset.editar];editando=+b.dataset.editar;
+  document.getElementById("m-tipo").value=m.tipo;
+  document.getElementById("m-modelo").value=m.modelo;
+  document.getElementById("m-notas").value=m.notas||"";
+  document.getElementById("m-boton").textContent="Guardar cambios";
+  document.getElementById("form-maquina").scrollIntoView({behavior:"smooth",block:"center"});
+ })});
+}
+document.getElementById("form-maquina").addEventListener("submit",function(ev){
+ ev.preventDefault();
+ var m={tipo:document.getElementById("m-tipo").value,
+        modelo:document.getElementById("m-modelo").value.trim(),
+        notas:document.getElementById("m-notas").value.trim()};
+ if(!m.tipo||!m.modelo)return;
+ if(editando>=0){maquinas[editando]=m;editando=-1;
+  document.getElementById("m-boton").textContent="Agregar máquina";aviso("Máquina actualizada")}
+ else{maquinas.push(m);aviso("Máquina registrada: "+m.modelo)}
+ guardar(K_M,maquinas);pintarMaquinas();ev.target.reset();
+});
+
+/* Encargos */
+var encargos=leer(K_E);
+var ESTADOS=[["pendiente","Pendiente"],["proceso","En proceso"],["terminado","Terminado"]];
+function pintarEncargos(){
+ var c=document.getElementById("lista-encargos");
+ if(!encargos.length){c.innerHTML='<div class="empty">Sin encargos todavía. Agrega el primero o toca un encargo rápido de un puesto.</div>';return}
+ c.innerHTML=encargos.map(function(e,i){
+  return '<div class="item"><div><span class="tag estado-'+e.estado+'">'+esc(nombrePuesto(e.puesto))+'</span><b>'+esc(e.titulo)+'</b>'+
+   (e.detalle?'<div class="meta">'+esc(e.detalle)+'</div>':'')+'</div>'+
+   '<div class="actions"><select data-estado="'+i+'" aria-label="Estado del encargo">'+
+   ESTADOS.map(function(s){return '<option value="'+s[0]+'"'+(e.estado===s[0]?' selected':'')+'>'+s[1]+'</option>'}).join("")+
+   '</select><button type="button" class="ghost small" data-borrar-e="'+i+'">Borrar</button></div></div>'}).join("");
+ c.querySelectorAll("[data-estado]").forEach(function(s){s.addEventListener("change",function(){
+  encargos[+s.dataset.estado].estado=s.value;guardar(K_E,encargos);pintarEncargos();aviso("Estado actualizado")})});
+ c.querySelectorAll("[data-borrar-e]").forEach(function(b){b.addEventListener("click",function(){
+  encargos.splice(+b.dataset.borrarE,1);guardar(K_E,encargos);pintarEncargos();aviso("Encargo borrado")})});
+}
+document.getElementById("form-encargo").addEventListener("submit",function(ev){
+ ev.preventDefault();
+ var e={puesto:document.getElementById("e-puesto").value,
+        titulo:document.getElementById("e-titulo").value.trim(),
+        detalle:document.getElementById("e-detalle").value.trim(),estado:"pendiente"};
+ if(!e.titulo)return;
+ encargos.unshift(e);guardar(K_E,encargos);pintarEncargos();ev.target.reset();aviso("Encargo agregado");
+});
+
+/* Resumen para el agente */
+document.getElementById("copiar-resumen").addEventListener("click",function(){
+ var t="Estas son las máquinas de mi taller (ajusta temperaturas, tiempos y parámetros a estos modelos exactos):\n";
+ t+=maquinas.length?maquinas.map(function(m){return "- "+m.tipo+": "+m.modelo+(m.notas?" ("+m.notas+")":"")}).join("\n")
+   :"- (todavía no registro ninguna; pregúntame los modelos)";
+ var activos=encargos.filter(function(e){return e.estado!=="terminado"});
+ t+="\n\nEncargos activos:\n"+(activos.length?activos.map(function(e){
+   return "- ["+nombrePuesto(e.puesto)+" · "+e.estado+"] "+e.titulo+(e.detalle?" — "+e.detalle:"")}).join("\n")
+   :"- (ninguno por ahora)");
+ function listo(){aviso("Resumen copiado: pégaselo a tu agente")}
+ if(navigator.clipboard&&navigator.clipboard.writeText){
+  navigator.clipboard.writeText(t).then(listo,function(){respaldo()});
+ }else respaldo();
+ function respaldo(){var ta=document.createElement("textarea");ta.value=t;document.body.appendChild(ta);
+  ta.select();try{document.execCommand("copy");listo()}catch(e){aviso("No se pudo copiar en este navegador")}
+  document.body.removeChild(ta)}
+});
+
+pintarMaquinas();pintarEncargos();
+
+/* Autoprueba oculta: abrir con #autotest */
+if(location.hash==="#autotest"){
+ var r=[];
+ try{
+  maquinas.push({tipo:"Impresora de sublimación",modelo:"Modelo Autoprueba X1",notas:"nota"});
+  guardar(K_M,maquinas);
+  encargos.unshift({puesto:"sublimado",titulo:"Taza autoprueba",detalle:"",estado:"pendiente"});
+  guardar(K_E,encargos);
+  pintarMaquinas();pintarEncargos();
+  r.push("maquina-en-lista:"+(document.body.textContent.indexOf("Modelo Autoprueba X1")>=0));
+  r.push("encargo-en-lista:"+(document.body.textContent.indexOf("Taza autoprueba")>=0));
+  r.push("persistencia:"+(leer(K_M).some(function(m){return m.modelo==="Modelo Autoprueba X1"})&&
+                           leer(K_E).some(function(e){return e.titulo==="Taza autoprueba"})));
+  r.push("puestos:"+document.querySelectorAll(".puesto").length);
+  r.push("skills:"+document.querySelectorAll(".skill").length);
+  maquinas=maquinas.filter(function(m){return m.modelo!=="Modelo Autoprueba X1"});
+  encargos=encargos.filter(function(e){return e.titulo!=="Taza autoprueba"});
+  guardar(K_M,maquinas);guardar(K_E,encargos);pintarMaquinas();pintarEncargos();
+  r.push("limpieza:"+(leer(K_M).length===maquinas.length));
+ }catch(err){r.push("ERROR:"+err.message)}
+ var d=document.createElement("div");d.id="autotest-result";d.textContent="AUTOTEST "+r.join(" ");
+ document.body.appendChild(d);
+}
+</script>
+</body>
+</html>
